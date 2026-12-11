@@ -8,12 +8,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          git rm -rf --cached open-source-arras-1 || true
+          rm -rf open-source-arras-1
           unzip -q open-source-arras-1.zip -d tmp
           rm open-source-arras-1.zip
-          cp -r tmp/. .
+          find tmp -name .git -type d -prune -exec rm -rf {} +
+          if [ $(ls tmp | wc -l) -eq 1 ] && [ -d tmp/* ]; then cp -r tmp/*/. . ; else cp -r tmp/. . ; fi
           rm -rf tmp
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A -f
-          git commit -m "Unzip project"
+          git commit -m "Add project files"
           git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:main
