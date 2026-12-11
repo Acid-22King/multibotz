@@ -3762,7 +3762,7 @@ Class.wrench = {
     GUNS: [
         {
             POSITION: {
-                LENGTH: 40,
+                LENGTH: 60,
                 WIDTH: 7
             }
         },
