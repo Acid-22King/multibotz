@@ -3762,7 +3762,7 @@ Class.wrench = {
     GUNS: [
         {
             POSITION: {
-                LENGTH: 60,
+                LENGTH: 80,
                 WIDTH: 7
             }
         },
@@ -3779,7 +3779,7 @@ Class.wrench = {
             TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
             POSITION: {
                 SIZE: 6,
-                X: 39.5,
+                X: 59.5,
                 ARC: 180,
                 LAYER: 1
             }
@@ -3788,7 +3788,7 @@ Class.wrench = {
             TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
             POSITION: {
                 SIZE: 6,
-                X: 49.75,
+                X: 69.75,
                 ARC: 180,
                 LAYER: 1
             }
@@ -3797,7 +3797,7 @@ Class.wrench = {
             TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
             POSITION: {
                 SIZE: 6,
-                X: 60,
+                X: 80,
                 ARC: 180,
                 LAYER: 1
             }
