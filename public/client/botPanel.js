@@ -147,3 +147,44 @@ window.addEventListener("resize", () => {
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
 });
+// ---- Tabs: Main / Customise ----
+const tabBar = document.createElement("div");
+tabBar.style.cssText = "display:flex;gap:6px;padding:8px 8px 0;";
+
+const mainPage = document.createElement("div");
+mainPage.id = "bot-panel-page-main";
+
+const customPage = document.createElement("div");
+customPage.id = "bot-panel-page-customise";
+customPage.style.cssText = "min-height:120px;padding:14px;";
+customPage.hidden = true;
+
+// Move everything except the drag header into the Main page
+[...panel.children].forEach(child => {
+    if (child !== dragHandle && !child.contains(dragHandle)) mainPage.appendChild(child);
+});
+
+const makeTab = (label, page) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.textContent = label;
+    tab.style.cssText = "flex:1;padding:6px 8px;border:1px solid #414141;border-radius:5px;color:#f4f4f4;background:#191919;font:700 11px inherit;cursor:pointer;";
+    tab.addEventListener("click", () => {
+        mainPage.hidden = page !== mainPage;
+        customPage.hidden = page !== customPage;
+        [mainTab, customTab].forEach(t => {
+            t.style.background = t === tab ? "#303030" : "#191919";
+            t.style.borderColor = t === tab ? "#aaa" : "#414141";
+        });
+    });
+    return tab;
+};
+
+const mainTab = makeTab("Main", mainPage);
+const customTab = makeTab("Customise", customPage);
+mainTab.style.background = "#303030";
+mainTab.style.borderColor = "#aaa";
+
+tabBar.append(mainTab, customTab);
+dragHandle.after(tabBar);
+panel.append(mainPage, customPage);
