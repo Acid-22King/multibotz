@@ -3779,7 +3779,7 @@ Class.wrench = {
             TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
             POSITION: {
                 SIZE: 6,
-                X: 19.5,
+                X: 39.5,
                 ARC: 180,
                 LAYER: 1
             }
@@ -3788,7 +3788,7 @@ Class.wrench = {
             TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
             POSITION: {
                 SIZE: 6,
-                X: 29.75,
+                X: 49.75,
                 ARC: 180,
                 LAYER: 1
             }
@@ -3797,7 +3797,7 @@ Class.wrench = {
             TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
             POSITION: {
                 SIZE: 6,
-                X: 40,
+                X: 60,
                 ARC: 180,
                 LAYER: 1
             }
