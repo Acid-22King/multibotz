@@ -7,15 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           unzip -q open-source-arras-1.zip -d tmp
           rm open-source-arras-1.zip
-          if [ $(ls tmp | wc -l) -eq 1 ] && [ -d tmp/* ]; then cp -r tmp/*/. . ; else cp -r tmp/. . ; fi
+          cp -r tmp/. .
           rm -rf tmp
           git config user.name github-actions
           git config user.email actions@github.com
-          git add -A
+          git add -A -f
           git commit -m "Unzip project"
-          git push
+          git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:main
