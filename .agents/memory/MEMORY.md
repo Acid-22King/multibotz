@@ -1,0 +1,2 @@
+- [Arras single-port routing](replit-websocket-routing.md) — preserve all configured game modes by routing local sockets through the current host and selected server ID.
+- [Arras socket booleans](arras-socket-booleans.md) — decoded boolean flags arrive as numeric 1/0.

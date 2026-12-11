@@ -1,0 +1,149 @@
+import { global } from "./global.js";
+
+const launcher = document.getElementById("bot-panel-launcher");
+const panel = document.getElementById("bot-admin-panel");
+const openButton = document.getElementById("bot-panel-open");
+const closeButton = document.getElementById("bot-panel-close");
+const dragHandle = document.getElementById("bot-panel-drag-handle");
+const rangeInput = document.getElementById("bot-panel-count");
+const numberInput = document.getElementById("bot-panel-count-number");
+const countOutput = document.getElementById("bot-panel-count-value");
+const teamSelect = document.getElementById("bot-panel-team");
+const followButton = document.getElementById("bot-panel-follow");
+const autoFeedButton = document.getElementById("bot-panel-auto-feed");
+const status = document.getElementById("bot-panel-status");
+
+let followEnabled = false;
+let autoFeedEnabled = false;
+let dragState = null;
+
+const setStatus = message => {
+    status.textContent = message;
+};
+
+const setPanelOpen = isOpen => {
+    panel.hidden = !isOpen;
+    openButton.setAttribute("aria-expanded", String(isOpen));
+};
+
+const send = (...message) => {
+    if (typeof global.socket?.talk !== "function" || global.socket.open === false) {
+        setStatus("Connect to a game server before using these controls.");
+        return false;
+    }
+    global.socket.talk(...message).catch(() => setStatus("Could not send the request."));
+    return true;
+};
+
+const clampCount = value => Math.max(1, Math.min(1000, Math.trunc(Number(value) || 1)));
+
+const updateCount = value => {
+    const count = clampCount(value);
+    rangeInput.value = String(count);
+    numberInput.value = String(count);
+    countOutput.value = String(count);
+    countOutput.textContent = String(count);
+};
+
+rangeInput.addEventListener("input", () => updateCount(rangeInput.value));
+numberInput.addEventListener("input", () => {
+    if (numberInput.value !== "") updateCount(numberInput.value);
+});
+numberInput.addEventListener("change", () => updateCount(numberInput.value));
+
+openButton.addEventListener("click", () => setPanelOpen(panel.hidden));
+closeButton.addEventListener("click", () => setPanelOpen(false));
+
+document.getElementById("bot-panel-spawn").addEventListener("click", () => {
+    send("BP_PANEL_SPAWN", clampCount(numberInput.value), teamSelect.value);
+});
+
+followButton.addEventListener("click", () => {
+    const nextValue = !followEnabled;
+    if (!send("BP_PANEL_FOLLOW", nextValue)) return;
+    followButton.disabled = true;
+    setStatus("Updating follow…");
+});
+
+autoFeedButton.addEventListener("click", () => {
+    const nextValue = !autoFeedEnabled;
+    if (!send("BP_PANEL_AUTO_FEED", nextValue)) return;
+    autoFeedButton.disabled = true;
+    setStatus("Updating Auto Feed…");
+});
+
+document.getElementById("bot-panel-kill").addEventListener("click", () => {
+    send("BP_PANEL_KILL");
+});
+
+window.addEventListener("botpanel:access", event => {
+    const allowed = event.detail?.allowed === true;
+    launcher.hidden = !allowed;
+    panel.hidden = true;
+    followEnabled = false;
+    autoFeedEnabled = false;
+    followButton.disabled = false;
+    autoFeedButton.disabled = false;
+    followButton.setAttribute("aria-pressed", "false");
+    followButton.textContent = "FOLLOW: OFF";
+    autoFeedButton.setAttribute("aria-pressed", "false");
+    autoFeedButton.textContent = "AUTO FEED: OFF";
+    if (allowed) setStatus("Ready. Spawned bots are owned by this connection.");
+});
+
+window.addEventListener("botpanel:result", event => {
+    const { action, success, message, enabled } = event.detail || {};
+    if (action === "follow") {
+        followButton.disabled = false;
+        if (success && typeof enabled === "boolean") {
+            followEnabled = enabled;
+            followButton.setAttribute("aria-pressed", String(followEnabled));
+            followButton.textContent = `FOLLOW: ${followEnabled ? "ON" : "OFF"}`;
+        }
+    }
+    if (action === "autoFeed") {
+        autoFeedButton.disabled = false;
+        if (success && typeof enabled === "boolean") {
+            autoFeedEnabled = enabled;
+            autoFeedButton.setAttribute("aria-pressed", String(autoFeedEnabled));
+            autoFeedButton.textContent = `AUTO FEED: ${autoFeedEnabled ? "ON" : "OFF"}`;
+        }
+    }
+    if (action === "kill" && success) {
+        autoFeedEnabled = false;
+        autoFeedButton.disabled = false;
+        autoFeedButton.setAttribute("aria-pressed", "false");
+        autoFeedButton.textContent = "AUTO FEED: OFF";
+    }
+    setStatus(message || "Request completed.");
+});
+
+dragHandle.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+    const rect = panel.getBoundingClientRect();
+    dragState = { pointerId: event.pointerId, x: event.clientX - rect.left, y: event.clientY - rect.top };
+    dragHandle.setPointerCapture(event.pointerId);
+});
+
+dragHandle.addEventListener("pointermove", event => {
+    if (!dragState || dragState.pointerId !== event.pointerId) return;
+    const left = Math.max(0, Math.min(window.innerWidth - panel.offsetWidth, event.clientX - dragState.x));
+    const top = Math.max(0, Math.min(window.innerHeight - panel.offsetHeight, event.clientY - dragState.y));
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
+    panel.style.right = "auto";
+});
+
+const stopDragging = event => {
+    if (dragState?.pointerId === event.pointerId) dragState = null;
+};
+dragHandle.addEventListener("pointerup", stopDragging);
+dragHandle.addEventListener("pointercancel", stopDragging);
+
+window.addEventListener("resize", () => {
+    if (panel.hidden || !panel.style.left) return;
+    const left = Math.max(0, Math.min(window.innerWidth - panel.offsetWidth, panel.offsetLeft));
+    const top = Math.max(0, Math.min(window.innerHeight - panel.offsetHeight, panel.offsetTop));
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
+});
