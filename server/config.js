@@ -162,7 +162,7 @@ module.exports = {
             region: "Local",
             serverhost: "Local",
             location: "Localhost",
-            gamemode: ["growth","maze"],
+            gamemode: ["growth","maze","arms_race","tdm"],
             player_cap: 80,
 
             featured: false,
