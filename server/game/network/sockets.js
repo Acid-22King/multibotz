@@ -238,7 +238,7 @@ class socketManager {
                     purple: TEAM_PURPLE,
                     magenta: TEAM_PURPLE
                 };
-                if (m.length !== 2 || !Number.isInteger(m[0]) || m[0] < 1 || m[0] > 1000 || !Object.prototype.hasOwnProperty.call(teamByColor, m[1])) {
+                if ((m.length !== 2 && m.length !== 3) || !Number.isInteger(m[0]) || m[0] < 1 || m[0] > 1000 || !Object.prototype.hasOwnProperty.call(teamByColor, m[1]) || (m.length === 3 && !["basic"].includes(m[2]))) {
                     socket.talk("BP_PANEL_RESULT", "spawn", false, "Choose 1-1000 bots and a valid team (blue, green, red, or purple/magenta).");
                     break;
                 }
@@ -247,7 +247,7 @@ class socketManager {
                     break;
                 }
                 const team = teamByColor[m[1]];
-                const result = global.gameManager.gameHandler.spawnPanelBots(socket, m[0], team);
+                const result = global.gameManager.gameHandler.spawnPanelBots(socket, m[0], team, m[2] || "basic");
                 socket.talk("BP_PANEL_RESULT", "spawn", result.success, result.message);
             } break;
             case "BP_PANEL_FOLLOW": {
