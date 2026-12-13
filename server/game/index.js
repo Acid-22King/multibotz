@@ -448,7 +448,7 @@
         }
     }
 
-spawnPanelBots(socket, count, team) {
+spawnPanelBots(socket, count, team, tank = "basic") {
     if (![TEAM_RED, TEAM_GREEN, TEAM_BLUE, TEAM_PURPLE].includes(team)) {
         return { success: false, message: "Choose one of the four supported teams." };
     }
@@ -469,13 +469,13 @@ spawnPanelBots(socket, count, team) {
     if (global.gameManager.arenaClosed || global.cannotRespawn) {
         return { success: false, message: "Bots cannot be spawned while the arena is closed." };
     }
-
+        socket.botPanelTank = tank; this.spawnBots(loc, team, socket, tank);
     for (let i = 0; i < count; i++) {
         let loc, limit = 20;
         do {
             loc = getSpawnableArea(team, global.gameManager);
         } while (limit-- && dirtyCheck(loc, 50, global.gameManager));
-        this.spawnBots(loc, team, socket);
+        socket.botPanelTank = tank; this.spawnBots(loc, team, socket, tank);
     }
     return { success: true, message: `Spawned ${count} botzer bot${count === 1 ? "" : "s"}.` };
 }
@@ -526,7 +526,7 @@ spawnPanelBots(socket, count, team) {
                     loc = getSpawnableArea(team, global.gameManager);
                 } while (limit-- && dirtyCheck(loc, 50, global.gameManager));
                 queue.shift();
-                this.spawnBots(loc, team, socket);
+                this.spawnBots(loc, team, socket, socket.botPanelTank);
                 spawned++;
             }
             if (queue.length) {
@@ -669,11 +669,11 @@ spawnPanelBots(socket, count, team) {
         bot.controllers = [bot.botPanelFollowController];
 }
 
-spawnBots(loc, team, panelOwner = null) {
+spawnBots(loc, team, panelOwner = null, tank = null) {
         
         let botName = panelOwner ? "botzer" : Config.bot_name_prefix + ran.chooseBotName();
 let o = new Entity(loc);
-        o.define(Config.spawn_class);
+        o.define(tank || Config.spawn_class);
         o.define({ CONTROLLERS: ["nearestDifferentMaster"] }, false, false, false);
         o.refreshBodyAttributes();
         o.isBot = true;
@@ -687,7 +687,7 @@ let o = new Entity(loc);
         }
         
         o.invuln = true;
-        o.leftoverUpgrades = ran.chooseChance(...Config.bot_class_upgrade_chances);
+        o.leftoverUpgrades = tank ? 0 : ran.chooseChance(...Config.bot_class_upgrade_chances);
         let color = Config.random_body_colors ? Math.floor(Math.random() * 20) : team != null ? getTeamColor(team) : "red";
         o.color.base = color;
         o.leaderboardColor = color;
