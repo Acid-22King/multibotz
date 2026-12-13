@@ -469,7 +469,6 @@ spawnPanelBots(socket, count, team, tank = "basic") {
     if (global.gameManager.arenaClosed || global.cannotRespawn) {
         return { success: false, message: "Bots cannot be spawned while the arena is closed." };
     }
-        socket.botPanelTank = tank; this.spawnBots(loc, team, socket, tank);
     for (let i = 0; i < count; i++) {
         let loc, limit = 20;
         do {
