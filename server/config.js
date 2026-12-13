@@ -104,7 +104,7 @@ module.exports = {
             region: "Local",
             serverhost: "Local",
             location: "Localhost",
-            gamemode: ["growth","assault_booster",],
+            gamemode: ["growth","arms_race"."siege_fortress",],
             player_cap: 80,
 
             featured: false,
@@ -162,7 +162,7 @@ module.exports = {
             region: "Local",
             serverhost: "Local",
             location: "Localhost",
-            gamemode: ["growth","maze","arms_race","tdm"],
+            gamemode: ["growth","arms_race","tdm"],
             player_cap: 80,
 
             featured: false,
