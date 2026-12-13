@@ -55,7 +55,7 @@ openButton.addEventListener("click", () => setPanelOpen(panel.hidden));
 closeButton.addEventListener("click", () => setPanelOpen(false));
 
 document.getElementById("bot-panel-spawn").addEventListener("click", () => {
-    send("BP_PANEL_SPAWN", clampCount(numberInput.value), teamSelect.value);
+    send("BP_PANEL_SPAWN", clampCount(numberInput.value), teamSelect.value, tankSelect.value);
 });
 
 followButton.addEventListener("click", () => {
@@ -188,3 +188,9 @@ mainTab.style.borderColor = "#aaa";
 tabBar.append(mainTab, customTab);
 dragHandle.after(tabBar);
 panel.append(mainPage, customPage);
+// ---- TANKS dropdown ----
+const tankField = document.createElement("label");
+tankField.className = "bot-panel-field";
+tankField.innerHTML = '<span>TANKS</span><select id="bot-panel-tank"><option value="basic">Basic</option></select>';
+document.getElementById("bot-panel-spawn").before(tankField);
+const tankSelect = document.getElementById("bot-panel-tank");
