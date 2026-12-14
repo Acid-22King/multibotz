@@ -4254,3 +4254,7 @@ if (Config.arms_race) {
 if (Config.teams == 1) {
     removeUpgrades("directordrive", 3, ["underdrive"]);
 };
+// Let drones and minions overlap each other
+for (const name of ["drone", "minion", "sunchip", "autoDrone", "autoMinion"]) {
+    if (Class[name]) Class[name].HITS_OWN_TYPE = "never";
+}
