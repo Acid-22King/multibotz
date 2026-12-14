@@ -372,3 +372,72 @@ window.addEventListener("botpanel:result", event => {
     const d = event.detail || {};
     if (d.action === "build" && d.success !== false && lastApplyText) statsMsg.textContent = lastApplyText;
 });
+// ---- Searchable tank picker ----
+tankSelect.style.display = "none";
+const pickerWrap = document.createElement("div");
+pickerWrap.style.cssText = "margin:4px 0 8px;";
+const pickerBtn = document.createElement("button");
+pickerBtn.type = "button";
+pickerBtn.style.cssText = "width:100%;padding:10px;text-align:left;border:1px solid #414141;border-radius:6px;color:#f4f4f4;background:#191919;font-weight:700;font-size:13px;cursor:pointer;";
+const pickerBox = document.createElement("div");
+pickerBox.style.cssText = "display:none;margin-top:4px;border:1px solid #414141;border-radius:6px;background:#0d0d0d;padding:6px;";
+const searchInput = document.createElement("input");
+searchInput.type = "search";
+searchInput.placeholder = "Search tanks…";
+searchInput.style.cssText = "width:100%;box-sizing:border-box;padding:8px;margin-bottom:6px;background:#000;color:#fff;border:1px solid #414141;border-radius:5px;font-size:13px;";
+const tankList = document.createElement("div");
+tankList.style.cssText = "max-height:220px;overflow-y:auto;overscroll-behavior:contain;";
+pickerBox.append(searchInput, tankList);
+pickerWrap.append(pickerBtn, pickerBox);
+tankField.after(pickerWrap);
+
+let allTanks = [{ id: "basic", label: "Basic" }];
+const pickTank = (id, label) => {
+    tankSelect.innerHTML = "";
+    const opt = document.createElement("option");
+    opt.value = id;
+    opt.textContent = label;
+    tankSelect.appendChild(opt);
+    tankSelect.value = id;
+    pickerBtn.textContent = `${label} ▾`;
+    pickerBox.style.display = "none";
+};
+const renderTanks = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    tankList.innerHTML = "";
+    for (const t of [{ id: "random", label: "Random tank" }, ...allTanks]) {
+        if (q && !t.label.toLowerCase().includes(q)) continue;
+        const row = document.createElement("div");
+        row.textContent = t.label;
+        row.style.cssText = "padding:8px;font-size:13px;color:#f4f4f4;border-bottom:1px solid #222;cursor:pointer;";
+        row.addEventListener("click", () => pickTank(t.id, t.label));
+        tankList.appendChild(row);
+    }
+    if (!tankList.children.length) tankList.textContent = "No tanks found.";
+};
+pickerBtn.addEventListener("click", () => {
+    const open = pickerBox.style.display === "none";
+    pickerBox.style.display = open ? "block" : "none";
+    if (open) {
+        if (allTanks.length < 2) send("BP_PANEL_TANKS", 1);
+        renderTanks();
+    }
+});
+searchInput.addEventListener("input", renderTanks);
+pickTank("basic", "Basic");
+
+window.addEventListener("botpanel:result", event => {
+    const d = event.detail || {};
+    if (d.action !== "tanks" || typeof d.message !== "string") return;
+    const list = d.message.split("|").map(s => {
+        const i = s.indexOf(":");
+        return i < 0 ? { id: s, label: s } : { id: s.slice(0, i), label: s.slice(i + 1) };
+    }).filter(t => t.id);
+    list.sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: "base" }));
+    allTanks = list;
+    renderTanks();
+    setStatus(`Loaded ${list.length} tanks.`);
+});
+window.addEventListener("botpanel:access", e => {
+    if (e.detail?.allowed === true) send("BP_PANEL_TANKS", 1);
+});
