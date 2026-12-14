@@ -246,3 +246,91 @@ fireButton.style.position = "static";
 fireButton.style.display = "inline-block";
 fireButton.style.marginRight = "8px";
 fireButton.style.zIndex = "";
+// ---- STATS in the Customise tab ----
+const STAT_KEYS = [
+    ["rld", "Reload"], ["pen", "Bullet Penetration"], ["str", "Bullet Health"],
+    ["dam", "Bullet Damage"], ["spd", "Bullet Speed"], ["shi", "Shield Capacity"],
+    ["atk", "Body Damage"], ["hlt", "Max Health"], ["rgn", "Shield Regeneration"],
+    ["mob", "Movement Speed"]
+];
+const PRESETS = {
+    Rammer: { shi: 9, atk: 9, hlt: 9, rgn: 9, mob: 9 },
+    Damage: { rld: 9, pen: 9, str: 9, dam: 9, spd: 9 },
+    Fair: { rld: 6, pen: 5, str: 5, dam: 6, spd: 4, shi: 4, atk: 4, hlt: 6, rgn: 4, mob: 4 }
+};
+const encodeBuild = values => STAT_KEYS.map(([k]) => Math.max(0, Math.min(9, Math.trunc(Number(values[k]) || 0)))).join(",");
+
+const statsBox = document.createElement("div");
+statsBox.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+const mkText = (text, size) => {
+    const d = document.createElement("div");
+    d.textContent = text;
+    d.style.cssText = `font-weight:700;font-size:${size}px;color:#f4f4f4;margin-top:6px;`;
+    return d;
+};
+const mkBtn = text => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    b.style.cssText = "padding:10px;border:1px solid #414141;border-radius:6px;color:#f4f4f4;background:#191919;font-weight:700;font-size:12px;cursor:pointer;";
+    return b;
+};
+const statsMsg = document.createElement("div");
+statsMsg.style.cssText = "font-size:11px;color:#bbb;min-height:14px;";
+
+let chosenPreset = null;
+const choiceRow = document.createElement("div");
+choiceRow.style.cssText = "display:flex;gap:6px;";
+const choiceButtons = {};
+Object.keys(PRESETS).forEach(name => {
+    const b = mkBtn(name);
+    b.style.flex = "1";
+    b.addEventListener("click", () => {
+        chosenPreset = name;
+        Object.entries(choiceButtons).forEach(([n, btn]) => {
+            btn.style.background = n === name ? "#303030" : "#191919";
+            btn.style.borderColor = n === name ? "#fff" : "#414141";
+        });
+    });
+    choiceButtons[name] = b;
+    choiceRow.appendChild(b);
+});
+
+const applyBtn = mkBtn("APPLY");
+applyBtn.addEventListener("click", () => {
+    if (!chosenPreset) { statsMsg.textContent = "Choose Rammer, Damage or Fair first."; return; }
+    if (send("BP_PANEL_BUILD", encodeBuild(PRESETS[chosenPreset]))) statsMsg.textContent = `Applying ${chosenPreset}…`;
+});
+
+const customBox = document.createElement("div");
+customBox.style.cssText = "display:flex;flex-direction:column;gap:6px;";
+const customInputs = {};
+STAT_KEYS.forEach(([key, label]) => {
+    const row = document.createElement("label");
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#f4f4f4;";
+    const span = document.createElement("span");
+    span.textContent = label;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.max = "9";
+    input.value = "0";
+    input.style.cssText = "width:56px;padding:6px;background:#111;color:#fff;border:1px solid #414141;border-radius:5px;font-size:13px;text-align:center;";
+    customInputs[key] = input;
+    row.append(span, input);
+    customBox.appendChild(row);
+});
+const applyCustomBtn = mkBtn("APPLY CUSTOM");
+applyCustomBtn.addEventListener("click", () => {
+    const values = {};
+    STAT_KEYS.forEach(([k]) => values[k] = customInputs[k].value);
+    if (send("BP_PANEL_BUILD", encodeBuild(values))) statsMsg.textContent = "Applying custom stats…";
+});
+
+statsBox.append(mkText("STATS", 14), choiceRow, applyBtn, mkText("CUSTOM SKILL POINTS (0-9 each)", 12), customBox, applyCustomBtn, statsMsg);
+customPage.appendChild(statsBox);
+
+window.addEventListener("botpanel:result", event => {
+    const d = event.detail || {};
+    if (d.action === "build") statsMsg.textContent = d.message || "Done.";
+});
