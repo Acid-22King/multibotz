@@ -194,3 +194,9 @@ tankField.className = "bot-panel-field";
 tankField.innerHTML = '<span>TANKS</span><select id="bot-panel-tank"><option value="basic">Basic</option></select>';
 document.getElementById("bot-panel-spawn").before(tankField);
 const tankSelect = document.getElementById("bot-panel-tank");
+// ---- Make the Main tab scrollable ----
+mainPage.style.maxHeight = "calc(100dvh - 170px)";
+mainPage.style.overflowY = "auto";
+mainPage.style.overscrollBehavior = "contain";
+customPage.style.maxHeight = "calc(100dvh - 170px)";
+customPage.style.overflowY = "auto";
