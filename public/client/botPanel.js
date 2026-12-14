@@ -307,7 +307,7 @@ customBox.style.cssText = "display:flex;flex-direction:column;gap:6px;";
 const customInputs = {};
 STAT_KEYS.forEach(([key, label]) => {
     const row = document.createElement("label");
-    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#f4f4f4;";
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#f4f4f4;";
     const span = document.createElement("span");
     span.textContent = label;
     const input = document.createElement("input");
@@ -315,7 +315,7 @@ STAT_KEYS.forEach(([key, label]) => {
     input.min = "0";
     input.max = "9";
     input.value = "0";
-    input.style.cssText = "width:56px;padding:6px;background:#111;color:#fff;border:1px solid #414141;border-radius:5px;font-size:13px;text-align:center;";
+    input.style.cssText = "width:32px;padding:2px;background:#111;color:#fff;border:1px solid #414141;border-radius:5px;font-size:13px;text-align:center;";
     customInputs[key] = input;
     row.append(span, input);
     customBox.appendChild(row);
