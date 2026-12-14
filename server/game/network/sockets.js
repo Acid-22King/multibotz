@@ -297,6 +297,18 @@ class socketManager {
                 const count = global.gameManager.gameHandler.setPanelBotsFire(socket, enabled);
                 socket.talk("BP_PANEL_RESULT", "fire", true, enabled ? `Fire on for ${count} bot${count === 1 ? "" : "s"}.` : "Fire off.", enabled);
             } break;
+            case "BP_PANEL_BUILD": {
+                if (m.length !== 1 || typeof m[0] !== "string" || !/^[0-9](,[0-9]){9}$/.test(m[0])) {
+                    socket.talk("BP_PANEL_RESULT", "build", false, "Invalid stats build.");
+                    break;
+                }
+                if (!socket.status.verified) {
+                    socket.talk("BP_PANEL_RESULT", "build", false, "Connect to a game server before applying stats.");
+                    break;
+                }
+                const count = global.gameManager.gameHandler.setPanelBotsBuild(socket, m[0]);
+                socket.talk("BP_PANEL_RESULT", "build", true, `Stats build applied to ${count} bot${count === 1 ? "" : "s"}.`);
+            } break;
             case "BP_PANEL_KILL": {
                 if (m.length !== 0) {
                     socket.talk("BP_PANEL_RESULT", "kill", false, "Invalid despawn request.");
