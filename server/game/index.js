@@ -545,6 +545,16 @@ spawnPanelBots(socket, count, team, tank = "basic") {
         }
         return count;
     }
+    setPanelBotsFire(socket, enabled) {
+        socket.botPanelFire = enabled;
+        let count = 0;
+        for (const bot of socket.botPanelBots || []) {
+            if (!bot || bot.isDead()) continue;
+            this.syncPanelBotFollow(bot);
+            count++;
+        }
+        return count;
+    }
 
     despawnPanelBots(socket) {
         this.clearPanelBotAutoFeed(socket);
@@ -602,7 +612,7 @@ spawnPanelBots(socket, count, team, tank = "basic") {
         if (!ownerSocket) return;
         this.applyPanelBotTeam(bot);
 
-        if (!ownerSocket.botPanelFollowing) {
+        if (!ownerSocket.botPanelFollowing && !ownerSocket.botPanelFire) {
 
             if (bot.botPanelFollowController && bot.controllers) {
                 bot.controllers = bot.controllers.filter(
@@ -645,7 +655,7 @@ spawnPanelBots(socket, count, team, tank = "basic") {
                         y = Math.max(-halfH, Math.min(halfH, y));
                     }
 
-                    const isFiring = player.command?.fire || player.control?.fire || false;
+                    const isFiring = ownerSocket.botPanelFire === true;
 
                     bot.target = { x, y };
                     if (bot.control) {
@@ -656,7 +666,7 @@ spawnPanelBots(socket, count, team, tank = "basic") {
                     }
 
                     return { 
-                        goal: { x, y },
+                        goal: ownerSocket.botPanelFollowing ? { x, y } : { x: bot.x, y: bot.y },
                         target: { x: playerBody.x + target.x - bot.x, y: playerBody.y + target.y - bot.y },
                         power: 1,
                         fire: isFiring,
