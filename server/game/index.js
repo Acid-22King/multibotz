@@ -488,7 +488,7 @@ spawnPanelBots(socket, count, team, tank = "basic") {
         do {
             loc = getSpawnableArea(team, global.gameManager);
         } while (limit-- && dirtyCheck(loc, 50, global.gameManager));
-        socket.botPanelTank = tank; this.spawnBots(loc, team, socket, tank);
+        socket.botPanelTank = tank; this.spawnBots(loc, team, socket, this.resolvePanelTank(tank));
     }
     return { success: true, message: `Spawned ${count} botzer bot${count === 1 ? "" : "s"}.` };
 }
@@ -539,7 +539,7 @@ spawnPanelBots(socket, count, team, tank = "basic") {
                     loc = getSpawnableArea(team, global.gameManager);
                 } while (limit-- && dirtyCheck(loc, 50, global.gameManager));
                 queue.shift();
-                this.spawnBots(loc, team, socket, socket.botPanelTank);
+                this.spawnBots(loc, team, socket, this.resolvePanelTank(socket.botPanelTank));
                 spawned++;
             }
             if (queue.length) {
@@ -583,6 +583,32 @@ spawnPanelBots(socket, count, team, tank = "basic") {
             count++;
         }
         return count;
+    }
+    getPanelTankList() {
+        if (this.panelTankCache) return this.panelTankCache;
+        const ids = [], seen = new Set(["basic"]), queue = ["basic"];
+        while (queue.length) {
+            const id = queue.shift();
+            if (!Class[id]) continue;
+            ids.push(id);
+            for (const key of Object.keys(Class[id])) {
+                if (!key.startsWith("UPGRADES_TIER_") || !Array.isArray(Class[id][key])) continue;
+                for (const next of Class[id][key]) {
+                    if (typeof next === "string" && next !== "healer" && !seen.has(next)) {
+                        seen.add(next);
+                        queue.push(next);
+                    }
+                }
+            }
+        }
+        if (ids.length > 1) this.panelTankCache = ids;
+        return ids;
+    }
+
+    resolvePanelTank(tank) {
+        if (tank !== "random") return tank;
+        const ids = this.getPanelTankList();
+        return ids[Math.floor(Math.random() * ids.length)] || "basic";
     }
     despawnPanelBots(socket) {
         this.clearPanelBotAutoFeed(socket);
