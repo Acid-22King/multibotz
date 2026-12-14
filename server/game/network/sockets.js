@@ -238,7 +238,7 @@ class socketManager {
                     purple: TEAM_PURPLE,
                     magenta: TEAM_PURPLE
                 };
-                if ((m.length !== 2 && m.length !== 3) || !Number.isInteger(m[0]) || m[0] < 1 || m[0] > 1000 || !Object.prototype.hasOwnProperty.call(teamByColor, m[1]) || (m.length === 3 && !["basic"].includes(m[2]))) {
+                if ((m.length !== 2 && m.length !== 3) || !Number.isInteger(m[0]) || m[0] < 1 || m[0] > 1000 || !Object.prototype.hasOwnProperty.call(teamByColor, m[1]) || (m.length === 3 && (typeof m[2] !== "string" || (m[2] !== "random" && !Class[m[2]])))) {
                     socket.talk("BP_PANEL_RESULT", "spawn", false, "Choose 1-1000 bots and a valid team (blue, green, red, or purple/magenta).");
                     break;
                 }
@@ -308,6 +308,11 @@ class socketManager {
                 }
                 const count = global.gameManager.gameHandler.setPanelBotsBuild(socket, m[0]);
                 socket.talk("BP_PANEL_RESULT", "build", true, `Stats build applied to ${count} bot${count === 1 ? "" : "s"}.`);
+            } break;
+            case "BP_PANEL_TANKS": {
+                if (!socket.status.verified) break;
+                const ids = global.gameManager.gameHandler.getPanelTankList();
+                socket.talk("BP_PANEL_RESULT", "tanks", true, ids.map(id => `${id}:${Class[id].LABEL || id}`).join("|"));
             } break;
             case "BP_PANEL_KILL": {
                 if (m.length !== 0) {
