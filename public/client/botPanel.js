@@ -200,3 +200,42 @@ mainPage.style.overflowY = "auto";
 mainPage.style.overscrollBehavior = "contain";
 customPage.style.maxHeight = "calc(100dvh - 170px)";
 customPage.style.overflowY = "auto";
+// ---- FIRE button (beside BOT TOOLS) ----
+const fireButton = document.createElement("button");
+fireButton.type = "button";
+fireButton.className = openButton.className;
+fireButton.textContent = "FIRE: OFF";
+fireButton.setAttribute("aria-pressed", "false");
+fireButton.style.position = "fixed";
+fireButton.style.margin = "0";
+fireButton.style.zIndex = String(parseInt(getComputedStyle(launcher).zIndex) || 1000);
+document.body.appendChild(fireButton);
+
+let fireOn = false;
+const setFireUi = on => {
+    fireOn = on;
+    fireButton.textContent = `FIRE: ${on ? "ON" : "OFF"}`;
+    fireButton.setAttribute("aria-pressed", String(on));
+    fireButton.style.background = on ? "#2e7d32" : "";
+};
+const placeFire = () => {
+    fireButton.style.display = launcher.hidden ? "none" : "";
+    if (launcher.hidden) return;
+    const r = openButton.getBoundingClientRect();
+    fireButton.style.top = `${r.top}px`;
+    fireButton.style.right = `${window.innerWidth - r.left + 8}px`;
+    fireButton.style.height = `${r.height}px`;
+};
+setInterval(placeFire, 500);
+window.addEventListener("resize", placeFire);
+placeFire();
+
+fireButton.addEventListener("click", () => {
+    const next = !fireOn;
+    if (send("BP_PANEL_FIRE", next ? 1 : 0)) setFireUi(next);
+});
+window.addEventListener("botpanel:result", event => {
+    const d = event.detail || {};
+    if (d.action === "fire" && d.success === false) setFireUi(false);
+});
+window.addEventListener("botpanel:access", () => setFireUi(false));
