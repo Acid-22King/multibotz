@@ -47,7 +47,7 @@ module.exports = {
             region: "Local",
             serverhost: "Local",
             location: "Localhost",
-            gamemode: ["growth","open_tdm"],
+            gamemode: ["growth","ffa"],
             player_cap: 80,
 
             featured: false,
