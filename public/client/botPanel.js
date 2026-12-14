@@ -334,3 +334,41 @@ window.addEventListener("botpanel:result", event => {
     const d = event.detail || {};
     if (d.action === "build") statsMsg.textContent = d.message || "Done.";
 });
+// ---- Apply message for incoming bots + RANDOM APPLY ----
+const applyBtn2 = applyBtn.cloneNode(true);
+applyBtn.replaceWith(applyBtn2);
+const applyCustomBtn2 = applyCustomBtn.cloneNode(true);
+applyCustomBtn.replaceWith(applyCustomBtn2);
+
+let lastApplyText = "";
+const sendBuild = (values, label) => {
+    const n = clampCount(numberInput.value);
+    if (!send("BP_PANEL_BUILD", encodeBuild(values))) return;
+    lastApplyText = `${label} applied for incoming bots.`;
+    statsMsg.textContent = lastApplyText;
+};
+applyBtn2.addEventListener("click", () => {
+    if (!chosenPreset) { statsMsg.textContent = "Choose Rammer, Damage or Fair first."; return; }
+    sendBuild(PRESETS[chosenPreset], chosenPreset);
+});
+applyCustomBtn2.addEventListener("click", () => {
+    const values = {};
+    STAT_KEYS.forEach(([k]) => values[k] = customInputs[k].value);
+    sendBuild(values, "Custom stats");
+});
+
+const randomBtn = mkBtn("RANDOM APPLY");
+applyBtn2.after(randomBtn);
+randomBtn.addEventListener("click", () => {
+    const values = {};
+    STAT_KEYS.forEach(([k]) => {
+        values[k] = Math.floor(Math.random() * 10);
+        customInputs[k].value = String(values[k]);
+    });
+    sendBuild(values, "Random stats");
+});
+
+window.addEventListener("botpanel:result", event => {
+    const d = event.detail || {};
+    if (d.action === "build" && d.success !== false && lastApplyText) statsMsg.textContent = lastApplyText;
+});
