@@ -429,7 +429,21 @@
         for (let i = 0; i < this.bots.length; i++) {
             let o = this.bots[i];
             o.skill.maintain();
-            o.skillUp(["atk", "hlt", "spd", "str", "pen", "dam", "rld", "mob", "rgn", "shi"][ran.chooseChance(...Config.bot_skill_upgrade_chances)]);
+            const panelBuild = o.botPanelOwner?.botPanelBuild;
+            if (panelBuild) {
+                o.botPanelSpent = o.botPanelSpent || {};
+                let pick = null, pickRatio = 0;
+                for (const key in panelBuild) {
+                    const ratio = (panelBuild[key] - (o.botPanelSpent[key] || 0)) / panelBuild[key];
+                    if (ratio > pickRatio) { pick = key; pickRatio = ratio; }
+                }
+                if (pick) {
+                    if (o.skillUp(pick)) o.botPanelSpent[pick] = (o.botPanelSpent[pick] || 0) + 1;
+                    else if (o.skill.points > 0) o.botPanelSpent[pick] = panelBuild[pick];
+                }
+            } else {
+                o.skillUp(["atk", "hlt", "spd", "str", "pen", "dam", "rld", "mob", "rgn", "shi"][ran.chooseChance(...Config.bot_skill_upgrade_chances)]);
+            }
             o.refreshSkills();
             if (o.leftoverUpgrades && o.upgrade(ran.irandomRange(0, o.upgrades.length))) {
                 o.leftoverUpgrades--;
@@ -556,6 +570,20 @@ spawnPanelBots(socket, count, team, tank = "basic") {
         return count;
     }
 
+    setPanelBotsBuild(socket, text) {
+        const keys = ["rld", "pen", "str", "dam", "spd", "shi", "atk", "hlt", "rgn", "mob"];
+        const nums = text.split(",").map(Number);
+        const build = {};
+        keys.forEach((k, i) => { if (nums[i] > 0) build[k] = nums[i]; });
+        socket.botPanelBuild = Object.keys(build).length ? build : null;
+        let count = 0;
+        for (const bot of socket.botPanelBots || []) {
+            if (!bot || bot.isDead()) continue;
+            bot.botPanelSpent = {};
+            count++;
+        }
+        return count;
+    }
     despawnPanelBots(socket) {
         this.clearPanelBotAutoFeed(socket);
         let count = 0;
