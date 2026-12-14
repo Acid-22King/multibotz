@@ -649,14 +649,15 @@ spawnPanelBots(socket, count, team, tank = "basic") {
 
                     bot.target = { x, y };
                     if (bot.control) {
-                        bot.control.target = { x, y };
+                        bot.control.target = { x: playerBody.x + target.x - bot.x, y: playerBody.y + target.y - bot.y };
                         bot.control.fire = isFiring;
                         bot.control.main = isFiring;
                         
                     }
 
                     return { 
-                        goal: { x, y }, 
+                        goal: { x, y },
+                        target: { x: playerBody.x + target.x - bot.x, y: playerBody.y + target.y - bot.y },
                         power: 1,
                         fire: isFiring,
                         main: isFiring,
