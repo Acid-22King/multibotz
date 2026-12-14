@@ -240,3 +240,9 @@ window.addEventListener("botpanel:result", event => {
     if (d.action === "fire" && d.success === false) setFireUi(false);
 });
 window.addEventListener("botpanel:access", () => setFireUi(false));
+// ---- Put FIRE inside the launcher, next to BOT TOOLS ----
+launcher.insertBefore(fireButton, openButton);
+fireButton.style.position = "static";
+fireButton.style.display = "inline-block";
+fireButton.style.marginRight = "8px";
+fireButton.style.zIndex = "";
