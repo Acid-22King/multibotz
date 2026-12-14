@@ -206,7 +206,8 @@ fireButton.type = "button";
 fireButton.className = openButton.className;
 fireButton.textContent = "FIRE: OFF";
 fireButton.setAttribute("aria-pressed", "false");
-fireButton.style.position = "fixed";
+fireButton.style.background = "#000";
+fireButton.style.color = "#fff";
 fireButton.style.margin = "0";
 fireButton.style.zIndex = String(parseInt(getComputedStyle(launcher).zIndex) || 1000);
 document.body.appendChild(fireButton);
@@ -216,7 +217,7 @@ const setFireUi = on => {
     fireOn = on;
     fireButton.textContent = `FIRE: ${on ? "ON" : "OFF"}`;
     fireButton.setAttribute("aria-pressed", String(on));
-    fireButton.style.background = on ? "#2e7d32" : "";
+    fireButton.style.background = "#000";
 };
 const placeFire = () => {
     fireButton.style.display = launcher.hidden ? "none" : "";
