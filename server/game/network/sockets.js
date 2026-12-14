@@ -284,6 +284,19 @@ class socketManager {
                     enabled
                 );
             } break;
+            case "BP_PANEL_FIRE": {
+                if (m.length !== 1 || ![0, 1].includes(m[0])) {
+                    socket.talk("BP_PANEL_RESULT", "fire", false, "Invalid Fire setting.", 0);
+                    break;
+                }
+                if (!socket.status.verified) {
+                    socket.talk("BP_PANEL_RESULT", "fire", false, "Connect to a game server before using Fire.", 0);
+                    break;
+                }
+                const enabled = m[0] === 1;
+                const count = global.gameManager.gameHandler.setPanelBotsFire(socket, enabled);
+                socket.talk("BP_PANEL_RESULT", "fire", true, enabled ? `Fire on for ${count} bot${count === 1 ? "" : "s"}.` : "Fire off.", enabled);
+            } break;
             case "BP_PANEL_KILL": {
                 if (m.length !== 0) {
                     socket.talk("BP_PANEL_RESULT", "kill", false, "Invalid despawn request.");
