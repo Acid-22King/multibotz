@@ -825,7 +825,7 @@ Class.megaSpawner = {
         }
     ]
 };
-Class.ultraMinion = {
+Class.ultraMinionOld = {
     PARENT: "megaMinion",
     LABEL: "Ultra Minion",
     BODY: {
@@ -846,6 +846,21 @@ Class.ultraMinion = {
         }
     ]
 };
+Class.ultraMinion = {
+    PARENT: "megaMinion",
+    LABEL: "Ultra Minion"
+};
+if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
+    Class.ultraMinion.GUNS = Class.megaMinion.GUNS.map(gun => {
+        const copy = { ...gun, POSITION: { ...gun.POSITION }, PROPERTIES: { ...gun.PROPERTIES } };
+        if (copy.POSITION.WIDTH) copy.POSITION.WIDTH *= 1.2;
+        if (copy.POSITION.LENGTH) copy.POSITION.LENGTH *= 1.1;
+        if (copy.PROPERTIES.SHOOT_SETTINGS) {
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.4, size: 1.3, damage: 1.8, health: 1.4, pen: 1.2, recoil: 2 }]);
+        }
+        return copy;
+    });
+}
 Class.ultraSpawner = {
     PARENT: "genericTank",
     LABEL: "Ultra Spawner",
