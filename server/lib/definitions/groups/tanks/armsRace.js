@@ -861,6 +861,22 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         return copy;
     });
 }
+if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
+    const mm = Class.megaMinion;
+    if (mm.BODY) {
+        Class.ultraMinion.BODY = { ...mm.BODY, HEALTH: (mm.BODY.HEALTH || 1) * 1.5 };
+    }
+    Class.ultraMinion.GUNS = mm.GUNS.map(gun => {
+        const copy = { ...gun, POSITION: { ...gun.POSITION } };
+        if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
+        if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
+            copy.POSITION.LENGTH = 18;
+            copy.POSITION.WIDTH = 14;
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.4, size: 1.3, damage: 1.8, health: 1.4, pen: 1.2, recoil: 2 }]);
+        }
+        return copy;
+    });
+}
 Class.ultraSpawner = {
     PARENT: "genericTank",
     LABEL: "Ultra Spawner",
