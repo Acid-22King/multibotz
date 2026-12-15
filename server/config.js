@@ -139,7 +139,7 @@ module.exports = {
             region: "Local",
             serverhost: "Local",
             location: "Localhost",
-            gamemode: ["growth",],
+            gamemode: ["growth","arms_race","tdm"],
             player_cap: 80,
 
             featured: false,
@@ -149,7 +149,7 @@ module.exports = {
             properties: {
                 mothership_time_limit: 30_000,
                 teams: 3,
-                bot_cap: 0
+                bot_cap: 50
             }
         },
         {
@@ -162,7 +162,7 @@ module.exports = {
             region: "Local",
             serverhost: "Local",
             location: "Localhost",
-            gamemode: ["growth","arms_race","tdm",],
+            gamemode: ["growth","arms_race","ffa",],
             player_cap: 80,
 
             featured: false,
