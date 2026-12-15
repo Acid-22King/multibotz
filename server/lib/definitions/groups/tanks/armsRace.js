@@ -835,8 +835,8 @@ Class.ultraMinion = {
     GUNS: [
         {
             POSITION: {
-                LENGTH: 21,
-                WIDTH: 17
+                LENGTH: 18,
+                WIDTH: 14
             },
             PROPERTIES: {
                 SHOOT_SETTINGS: combineStats([g.basic, g.pounder, g.minion, { reload: 1.4, size: 1.3, damage: 1.8, health: 1.4, pen: 1.2, recoil: 2 }]),
@@ -856,24 +856,24 @@ Class.ultraSpawner = {
         {
             POSITION: {
                 LENGTH: 15,
-                WIDTH: 18
+                WIDTH: 16
             }
         },
         {
             POSITION: {
                 LENGTH: 11.5,
-                WIDTH: 20
+                WIDTH: 18
             }
         },
         {
             POSITION: {
                 LENGTH: 1,
-                WIDTH: 20,
+                WIDTH: 18,
                 X: 15
             },
             PROPERTIES: {
                 MAX_CHILDREN: 4,
-                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { size: 0.95 }]),
+                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { size: 0.55 }]),
                 TYPE: "ultraMinion",
                 STAT_CALCULATOR: "drone",
                 AUTOFIRE: true,
