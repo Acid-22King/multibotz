@@ -825,6 +825,63 @@ Class.megaSpawner = {
         }
     ]
 };
+Class.ultraMinion = {
+    PARENT: "megaMinion",
+    LABEL: "Ultra Minion",
+    BODY: {
+        ...((Class.megaMinion && Class.megaMinion.BODY) || {}),
+        HEALTH: ((Class.megaMinion && Class.megaMinion.BODY && Class.megaMinion.BODY.HEALTH) || 1) * 1.5
+    },
+    GUNS: [
+        {
+            POSITION: {
+                LENGTH: 21,
+                WIDTH: 17
+            },
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.pounder, g.minion, { reload: 1.4, size: 1.3, damage: 1.8, health: 1.4, pen: 1.2, recoil: 2 }]),
+                WAIT_TO_CYCLE: true,
+                TYPE: "bullet"
+            }
+        }
+    ]
+};
+Class.ultraSpawner = {
+    PARENT: "genericTank",
+    LABEL: "Ultra Spawner",
+    DANGER: 8,
+    STAT_NAMES: statnames.drone,
+    BODY: Class.spawner.BODY,
+    GUNS: [
+        {
+            POSITION: {
+                LENGTH: 15,
+                WIDTH: 18
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 11.5,
+                WIDTH: 20
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 1,
+                WIDTH: 20,
+                X: 15
+            },
+            PROPERTIES: {
+                MAX_CHILDREN: 4,
+                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { size: 0.95 }]),
+                TYPE: "ultraMinion",
+                STAT_CALCULATOR: "drone",
+                AUTOFIRE: true,
+                SYNCS_SKILLS: true
+            }
+        }
+    ]
+};
 Class.megaTrapper = {
     PARENT: "genericTank",
     LABEL: "Mega Trapper",
@@ -4119,7 +4176,7 @@ if (Config.arms_race) {
     addUpgrades("spawner", tier4_AR, [/*"handler"*/]);
     addUpgrades("factory", tier4_AR, []);
     addUpgrades("autoSpawner", tier4_AR, []);
-    addUpgrades("megaSpawner", tier4_AR, []);
+    addUpgrades("megaSpawner", tier4_AR, ["ultraSpawner"]);
     //addUpgrades("productionist", tier4_AR);
     addUpgrades("spawnerdrive", tier4_AR, []);
     //addUpgrades("captain", tier4_AR);
