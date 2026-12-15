@@ -3892,6 +3892,69 @@ Class.wrench = {
         }
     ]
 };
+Class.spanner = {
+    PARENT: "genericTank",
+    LABEL: "Spanner",
+    DANGER: 8,
+    BODY: {
+        FOV: 1.25 * base.FOV
+    },
+    GUNS: [
+        {
+            POSITION: {
+                LENGTH: 40,
+                WIDTH: 7
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 15,
+                WIDTH: 9,
+                ASPECT: -2
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 6,
+                WIDTH: 9,
+                X: 36
+            },
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.sniper]),
+                TYPE: "bullet"
+            }
+        }
+    ],
+    TURRETS: [
+        {
+            TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
+            POSITION: {
+                SIZE: 6,
+                X: 19.5,
+                ARC: 180,
+                LAYER: 1
+            }
+        },
+        {
+            TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
+            POSITION: {
+                SIZE: 6,
+                X: 29.75,
+                ARC: 180,
+                LAYER: 1
+            }
+        },
+        {
+            TYPE: ["crowbarTurretTank", {INDEPENDENT: true}],
+            POSITION: {
+                SIZE: 6,
+                X: 40,
+                ARC: 180,
+                LAYER: 1
+            }
+        }
+    ]
+};
 
 // Tier 5 (Level 75)
 Class.custodian = makeGuard("single", "Custodian");
@@ -4135,7 +4198,7 @@ if (Config.arms_race) {
     addUpgrades("auto4", tier4_AR, [/*"auto6", "batter4", */"autoAuto4"/*, "wraith", "volley4", "chisel"*/, "trove"]);
     addUpgrades("banshee", tier4_AR, [/*"spectre", "spirit", "wraith", "phantom", */"autoBanshee"/*, "revenant", "bansheedrive", "shade"*/]);
     addUpgrades("sniper3", tier4_AR, [/*"assassin3", "creeper", "sniper5", "phantom", "lever", */"autoSniper3", "alloy"/*, "rifle3", "hunter3"*/]);
-    addUpgrades("crowbar", tier4_AR, [/*"pryer", "crank", "chisel", "lever", */"spindle", "autoCrowbar", "dualbar"/*, "spanner"*/, "wrench"]);
+    addUpgrades("crowbar", tier4_AR, [/*"pryer", "crank", "chisel", "lever", */"spindle", "autoCrowbar", "dualbar", "spanner", "wrench"]);
     addUpgrades("autoAuto3", tier4_AR, ["Auto5", "Mega3", "Auto4", "Banshee", "Sniper3", "Crowbar", "Combo"].map(x => `auto${x}`));
     //addUpgrades("combo", tier4_AR);
 
