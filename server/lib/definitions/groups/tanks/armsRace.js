@@ -864,7 +864,7 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
 if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
     const mm = Class.megaMinion;
     if (mm.BODY) {
-        Class.ultraMinion.BODY = { ...mm.BODY, HEALTH: (mm.BODY.HEALTH || 1) * 1.5 };
+        Class.ultraMinion.BODY = { ...mm.BODY, HEALTH: (mm.BODY.HEALTH || 1) * 2, DAMAGE: (mm.BODY.DAMAGE || 1) * 1.5 };
     }
     Class.ultraMinion.GUNS = mm.GUNS.map(gun => {
         const copy = { ...gun, POSITION: { ...gun.POSITION } };
