@@ -4266,7 +4266,7 @@ if (Config.arms_race) {
     addUpgrades("underdrive", tier4_AR, []);
     ////addUpgrades("pentaseer", tier4_AR, []);
 
-    addUpgrades("spawner", 3, ["megaSpawner", "productionist", "spawnerdrive", "captain", "foundry"/*, "hangar", "laborer", "issuer"*/]);
+    addUpgrades("spawner", 3, ["megaSpawner", "productionist", "spawnerdrive", "captain", /*"foundry", "hangar", "laborer", "issuer"*/]);
     addUpgrades("spawner", tier4_AR, [/*"handler"*/]);
     addUpgrades("factory", tier4_AR, []);
     addUpgrades("autoSpawner", tier4_AR, []);
