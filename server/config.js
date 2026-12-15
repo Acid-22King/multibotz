@@ -222,7 +222,7 @@ module.exports = {
         return 0;
     },
 
-    level_cap: 45, // Maximum normally achievable level.
+    level_cap: 305, // Maximum normally achievable level.
     level_cap_cheat: 105, // Maximum level via the level-up key and auto-level-up.
 
     skill_cap: 9, // Default skill caps.
