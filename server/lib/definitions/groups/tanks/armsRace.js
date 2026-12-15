@@ -3915,9 +3915,9 @@ Class.spanner = {
         },
         {
             POSITION: {
-                LENGTH: 4,
-                WIDTH: 6,
-                X: 36
+                LENGTH: 3,
+                WIDTH: 5,
+                X: 38
             },
             PROPERTIES: {
                 SHOOT_SETTINGS: combineStats([g.basic, g.sniper, { size: 0.6 }]),
