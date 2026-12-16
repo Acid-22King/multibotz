@@ -967,6 +967,66 @@ Class.foundry = {
         }
     ]
 };
+Class.topBananaMinion = {
+    PARENT: "megaMinion",
+    LABEL: "Top Banana Minion"
+};
+if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
+    const mm = Class.megaMinion;
+    if (mm.BODY) {
+        Class.topBananaMinion.BODY = { ...mm.BODY, HEALTH: (mm.BODY.HEALTH || base.HEALTH) * 2.5 };
+    }
+    Class.topBananaMinion.GUNS = mm.GUNS.map(gun => {
+        const copy = { ...gun, POSITION: { ...gun.POSITION } };
+        if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
+        if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
+            copy.POSITION.LENGTH = 14;
+            copy.POSITION.WIDTH = 11;
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.5, damage: 3.2, pen: 1.3, size: 1.4, recoil: 2 }]);
+        }
+        return copy;
+    });
+}
+Class.topBanana = {
+    PARENT: "genericTank",
+    LABEL: "Top Banana",
+    DANGER: 9,
+    STAT_NAMES: statnames.drone,
+    BODY: {
+        ...Class.foundry.BODY,
+        HEALTH: (Class.foundry.BODY.HEALTH || base.HEALTH) * 2
+    },
+    GUNS: [
+        {
+            POSITION: {
+                LENGTH: 15,
+                WIDTH: 20
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 2.5,
+                WIDTH: 21,
+                X: 14
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 1,
+                WIDTH: 20,
+                X: 15
+            },
+            PROPERTIES: {
+                MAX_CHILDREN: 1,
+                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { reload: 1.6, size: 1.2 }]),
+                TYPE: "topBananaMinion",
+                STAT_CALCULATOR: "drone",
+                AUTOFIRE: true,
+                SYNCS_SKILLS: true
+            }
+        }
+    ]
+};
 Class.megaTrapper = {
     PARENT: "genericTank",
     LABEL: "Mega Trapper",
@@ -4330,7 +4390,7 @@ if (Config.arms_race) {
     //addUpgrades("captain", tier4_AR);
     //addUpgrades("hangar", tier4_AR);
     ////addUpgrades("laborer", tier4_AR, []);
-    ////addUpgrades("foundry", tier4_AR, []);
+    addUpgrades("foundry", tier4_AR, ["topBanana"]);
     ////addUpgrades("issuer", tier4_AR, []);
 
     addUpgrades("directordrive", 3, [/*"directorstorm", */"overdrive", "cruiserdrive", "underdrive", "spawnerdrive", "autoDirectordrive", "honchodrive"/*, "doperdrive"*/]);
@@ -4348,7 +4408,7 @@ if (Config.arms_race) {
     addUpgrades("honcho", tier4_AR, [/*"minister"*/]);
     //addUpgrades("foreman", tier4_AR);
     //addUpgrades("baltimore", tier4_AR);
-    //addUpgrades("foundry", tier4_AR);
+    //addUpgrades("foundry", tier4_AR, []);
     addUpgrades("bigCheese", tier4_AR, []);
     addUpgrades("autoHoncho", tier4_AR, []);
     //addUpgrades("honchodrive", tier4_AR);
