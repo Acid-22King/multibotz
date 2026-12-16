@@ -913,6 +913,60 @@ Class.ultraSpawner = {
         }
     ]
 };
+Class.foundryMinion = {
+    PARENT: "minion",
+    LABEL: "Foundry Minion"
+};
+if (Class.minion && Array.isArray(Class.minion.GUNS)) {
+    Class.foundryMinion.GUNS = Class.minion.GUNS.map(gun => {
+        const copy = { ...gun, POSITION: { ...gun.POSITION } };
+        if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
+        if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.5, damage: 2, pen: 1.2 }]);
+        }
+        return copy;
+    });
+}
+Class.foundry = {
+    PARENT: "genericTank",
+    LABEL: "Foundry",
+    DANGER: 8,
+    STAT_NAMES: statnames.drone,
+    BODY: {
+        ...Class.spawner.BODY,
+        HEALTH: (Class.spawner.BODY.HEALTH || base.HEALTH) * 2.5,
+        DAMAGE: (Class.spawner.BODY.DAMAGE || base.DAMAGE) * 2.5
+    },
+    GUNS: [
+        {
+            POSITION: {
+                LENGTH: 15,
+                WIDTH: 14
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 11.5,
+                WIDTH: 16
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 1,
+                WIDTH: 16,
+                X: 15
+            },
+            PROPERTIES: {
+                MAX_CHILDREN: 3,
+                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { reload: 1.6 }]),
+                TYPE: "foundryMinion",
+                STAT_CALCULATOR: "drone",
+                AUTOFIRE: true,
+                SYNCS_SKILLS: true
+            }
+        }
+    ]
+};
 Class.megaTrapper = {
     PARENT: "genericTank",
     LABEL: "Mega Trapper",
@@ -4266,7 +4320,7 @@ if (Config.arms_race) {
     addUpgrades("underdrive", tier4_AR, []);
     ////addUpgrades("pentaseer", tier4_AR, []);
 
-    addUpgrades("spawner", 3, ["megaSpawner", "productionist", "spawnerdrive", "captain", /*"foundry", "hangar", "laborer", "issuer"*/]);
+    addUpgrades("spawner", 3, ["megaSpawner", "productionist", "spawnerdrive", "captain", "foundry", /*"hangar", "laborer", "issuer"*/]);
     addUpgrades("spawner", tier4_AR, [/*"handler"*/]);
     addUpgrades("factory", tier4_AR, []);
     addUpgrades("autoSpawner", tier4_AR, []);
