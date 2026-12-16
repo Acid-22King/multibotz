@@ -980,9 +980,9 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         const copy = { ...gun, POSITION: { ...gun.POSITION } };
         if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
-            copy.POSITION.LENGTH = 14;
-            copy.POSITION.WIDTH = 11;
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.5, damage: 3.2, pen: 1.3, size: 1.4, recoil: 2 }]);
+            copy.POSITION.LENGTH = 16.5;
+            copy.POSITION.WIDTH = 10;
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.5, damage: 3.2, pen: 1.3, size: 0.8, recoil: 2 }]);
         }
         return copy;
     });
@@ -999,22 +999,29 @@ Class.topBanana = {
     GUNS: [
         {
             POSITION: {
-                LENGTH: 15,
+                LENGTH: 17,
                 WIDTH: 20
             }
         },
         {
             POSITION: {
-                LENGTH: 2.5,
+                LENGTH: 1.8,
                 WIDTH: 21,
-                X: 14
+                X: 12.8
+            }
+        },
+        {
+            POSITION: {
+                LENGTH: 2.2,
+                WIDTH: 21,
+                X: 14.9
             }
         },
         {
             POSITION: {
                 LENGTH: 1,
                 WIDTH: 20,
-                X: 15
+                X: 17
             },
             PROPERTIES: {
                 MAX_CHILDREN: 1,
