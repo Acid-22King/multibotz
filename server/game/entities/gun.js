@@ -680,7 +680,7 @@ class Gun extends EventEmitter {
                 out.PUSHABILITY = 1;
                 out.PENETRATION = Math.max(1, shoot.pen * (0.5 * (sk.pen - 1) + 1));
                 out.HEALTH = (shoot.health * sk.str + 1) / Math.pow(sk.pen, 0.8);
-                out.DAMAGE = shoot.damage * sk.dam * Math.sqrt(sizeFactor) * Math.sqrt(shoot.pen * sk.pen);
+                out.DAMAGE = shoot.damage * sk.dam * Math.sqrt(shoot.pen * sk.pen);
                 break;
         }
         if (this.independentChildren) return;
