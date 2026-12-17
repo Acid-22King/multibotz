@@ -4522,3 +4522,12 @@ if (Config.teams == 1) {
 for (const name of ["drone", "minion", "sunchip", "autoDrone", "autoMinion"]) {
     if (Class[name]) Class[name].HITS_OWN_TYPE = "repel";
 }
+// Slow all drones down by 2x
+const slowedDroneBodies = new Set();
+for (const name in Class) {
+    const def = Class[name];
+    if (def && def.TYPE === "drone" && def.BODY && typeof def.BODY.SPEED === "number" && !slowedDroneBodies.has(def.BODY)) {
+        slowedDroneBodies.add(def.BODY);
+        def.BODY.SPEED *= 0.5;
+    }
+}
