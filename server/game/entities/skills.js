@@ -83,7 +83,7 @@ class Skill {
         this.pen = apply(2.5, attrib[skcnv.pen]);
         this.str = apply(2, attrib[skcnv.str]);
         this.dam = apply(3, attrib[skcnv.dam]);
-        this.spd = 0.5 + apply(1.5, attrib[skcnv.spd]);
+        this.spd = 0.5 + apply(0.72, attrib[skcnv.spd]);
         this.acl = apply(0.5, attrib[skcnv.rld]);
         this.rst = 0.5 * attrib[skcnv.str] + 2.5 * attrib[skcnv.pen];
         this.ghost = attrib[skcnv.pen];
