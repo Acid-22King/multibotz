@@ -872,7 +872,7 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
             copy.POSITION.LENGTH = 18;
             copy.POSITION.WIDTH = 14;
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.4, size: 1.3, damage: 2.2, health: 1.4, pen: 1.5, recoil: 3 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.4, size: 1.3, damage: 2.4, health: 1.4, pen: 1, recoil: 8 }]);
         }
         return copy;
     });
@@ -922,7 +922,7 @@ if (Class.minion && Array.isArray(Class.minion.GUNS)) {
         const copy = { ...gun, POSITION: { ...gun.POSITION } };
         if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 2, pen: 2 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 2.2, pen: 2 }]);
         }
         return copy;
     });
@@ -982,7 +982,7 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
             copy.POSITION.LENGTH = 16.5;
             copy.POSITION.WIDTH = 10;
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 3, pen: 3, size: 0.95, recoil: 2 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 3, pen: 2, size: 0.95, recoil: 2 }]);
         }
         return copy;
     });
