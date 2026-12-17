@@ -450,7 +450,7 @@
             }
         }
         // Add new bots if arena is open
-        if (!global.gameManager.arenaClosed && !global.cannotRespawn && this.bots.length < Config.bot_cap) {
+        if (!global.gameManager.arenaClosed && !global.cannotRespawn && this.bots.filter(b => !b.botPanelOwner).length < Config.bot_cap) {
             let team = Config.mode === "tdm" || Config.mode === "tag" ? getWeakestTeam(global.gameManager) : undefined,
                 limit = 20, // give up after 20 attempts and just pick whatever is currently chosen
                 loc;
