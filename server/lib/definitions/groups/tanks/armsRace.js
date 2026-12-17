@@ -872,7 +872,7 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
             copy.POSITION.LENGTH = 18;
             copy.POSITION.WIDTH = 14;
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.4, size: 1.3, damage: 1.8, health: 1.4, pen: 1.2, recoil: 2 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.4, size: 1.3, damage: 2.2, health: 1.4, pen: 1.5, recoil: 3 }]);
         }
         return copy;
     });
@@ -922,7 +922,7 @@ if (Class.minion && Array.isArray(Class.minion.GUNS)) {
         const copy = { ...gun, POSITION: { ...gun.POSITION } };
         if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 1.5, pen: 1.5 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 2, pen: 2 }]);
         }
         return copy;
     });
@@ -934,8 +934,8 @@ Class.foundry = {
     STAT_NAMES: statnames.drone,
     BODY: {
         ...Class.spawner.BODY,
-        HEALTH: (Class.spawner.BODY.HEALTH || base.HEALTH) * 2.5,
-        DAMAGE: (Class.spawner.BODY.DAMAGE || base.DAMAGE) * 2.5
+        HEALTH: (Class.spawner.BODY.HEALTH || base.HEALTH) * 4,
+        DAMAGE: (Class.spawner.BODY.DAMAGE || base.DAMAGE) * 4
     },
     GUNS: [
         {
