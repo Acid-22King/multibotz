@@ -922,7 +922,7 @@ if (Class.minion && Array.isArray(Class.minion.GUNS)) {
         const copy = { ...gun, POSITION: { ...gun.POSITION } };
         if (gun.PROPERTIES) copy.PROPERTIES = { ...gun.PROPERTIES };
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 1.5, damage: 2, pen: 1.2 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 0.5, damage: 3, pen: 2 }]);
         }
         return copy;
     });
