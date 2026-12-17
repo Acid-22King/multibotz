@@ -4541,6 +4541,6 @@ for (const name in Class) {
     if (!def || !def.BODY || typeof def.BODY.SPEED !== "number" || slowedBodies.has(def.BODY)) continue;
     if (SLOWED_TYPES.includes(getClassType(def)) || /sunchip/i.test(name)) {
         slowedBodies.add(def.BODY);
-        def.BODY.SPEED *= 0.5;
+        def.BODY.SPEED *= 0.7;
     }
 }
