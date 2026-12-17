@@ -982,7 +982,7 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
             copy.POSITION.LENGTH = 16.5;
             copy.POSITION.WIDTH = 10;
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 100, pen: 1.3, size: 0.95, recoil: 2 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 3, pen: 3, size: 0.95, recoil: 2 }]);
         }
         return copy;
     });
