@@ -4522,12 +4522,25 @@ if (Config.teams == 1) {
 for (const name of ["drone", "minion", "sunchip", "autoDrone", "autoMinion"]) {
     if (Class[name]) Class[name].HITS_OWN_TYPE = "repel";
 }
-// Slow all drones down by 2x
-const slowedDroneBodies = new Set();
+// Slow all drones, minions and swarms down by 2x
+const SLOWED_TYPES = ["drone", "minion", "swarm"];
+const getParentDef = def => {
+    const p = Array.isArray(def.PARENT) ? def.PARENT[0] : def.PARENT;
+    return typeof p === "string" ? Class[p] : p;
+};
+const getClassType = def => {
+    let d = def, steps = 0;
+    while (d && steps++ < 20) {
+        if (d.TYPE) return d.TYPE;
+        d = getParentDef(d);
+    }
+};
+const slowedBodies = new Set();
 for (const name in Class) {
     const def = Class[name];
-    if (def && def.TYPE === "drone" && def.BODY && typeof def.BODY.SPEED === "number" && !slowedDroneBodies.has(def.BODY)) {
-        slowedDroneBodies.add(def.BODY);
+    if (!def || !def.BODY || typeof def.BODY.SPEED !== "number" || slowedBodies.has(def.BODY)) continue;
+    if (SLOWED_TYPES.includes(getClassType(def)) || /sunchip/i.test(name)) {
+        slowedBodies.add(def.BODY);
         def.BODY.SPEED *= 0.5;
     }
 }
