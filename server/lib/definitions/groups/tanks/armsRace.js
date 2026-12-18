@@ -974,7 +974,7 @@ Class.topBananaMinion = {
 if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
     const mm = Class.megaMinion;
     if (mm.BODY) {
-        Class.topBananaMinion.BODY = { ...mm.BODY, HEALTH: (mm.BODY.HEALTH || base.HEALTH) * 2.5 };
+        Class.topBananaMinion.BODY = { ...mm.BODY, HEALTH: (mm.BODY.HEALTH || base.HEALTH) * 2.5, DAMAGE: (mm.BODY.DAMAGE ?? 1) * 0.3 };
     }
     Class.topBananaMinion.GUNS = mm.GUNS.map(gun => {
         const copy = { ...gun, POSITION: { ...gun.POSITION } };
@@ -1017,7 +1017,7 @@ Class.topBanana = {
             },
             PROPERTIES: {
                 MAX_CHILDREN: 1,
-                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { reload: 1.6, size: 1.2, damage: 0.3 }]),
+                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { reload: 1.6, size: 1.2 }]),
                 TYPE: "topBananaMinion",
                 STAT_CALCULATOR: "drone",
                 AUTOFIRE: true,
