@@ -1017,7 +1017,7 @@ Class.topBanana = {
             },
             PROPERTIES: {
                 MAX_CHILDREN: 1,
-                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { reload: 1.6, size: 1.2 }]),
+                SHOOT_SETTINGS: combineStats([g.minion, g.spawner, { reload: 1.6, size: 1.2, damage: 0.3 }]),
                 TYPE: "topBananaMinion",
                 STAT_CALCULATOR: "drone",
                 AUTOFIRE: true,
