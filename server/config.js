@@ -149,7 +149,7 @@ module.exports = {
             properties: {
                 mothership_time_limit: 30_000,
                 teams: 3,
-                bot_cap: 50
+                bot_cap: 25
             }
         },
         {
