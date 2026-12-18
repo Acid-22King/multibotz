@@ -691,6 +691,10 @@ class Gun extends EventEmitter {
             }
             out[property] *= this.bulletBodyStats[property];
         }
+        // Minions ram slowly instead of one-shotting; tougher minions ram a little faster
+        if (this.bulletType && (this.bulletType.TYPE === "minion" || /minion/i.test(this.bulletType.LABEL || "")) && typeof out.DAMAGE === "number") {
+            out.DAMAGE *= 0.2 * (1 + 0.1 * Math.log2(1 + Math.max(0, out.HEALTH || 0)));
+        }
         return out;
     }
 }
