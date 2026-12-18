@@ -935,7 +935,7 @@ Class.foundry = {
     BODY: {
         ...Class.spawner.BODY,
         HEALTH: (Class.spawner.BODY.HEALTH || base.HEALTH) * 4,
-        DAMAGE: (Class.spawner.BODY.DAMAGE || base.DAMAGE) * 4
+        DAMAGE: (Class.spawner.BODY.DAMAGE || base.DAMAGE) * 2
     },
     GUNS: [
         {
@@ -982,7 +982,7 @@ if (Class.megaMinion && Array.isArray(Class.megaMinion.GUNS)) {
         if (copy.PROPERTIES && copy.PROPERTIES.SHOOT_SETTINGS) {
             copy.POSITION.LENGTH = 16.5;
             copy.POSITION.WIDTH = 10;
-            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 4, pen: 0.5, size: 0.95, recoil: 2 }]);
+            copy.PROPERTIES.SHOOT_SETTINGS = combineStats([copy.PROPERTIES.SHOOT_SETTINGS, { reload: 2, damage: 4, pen: 4, size: 0.95, recoil: 2 }]);
         }
         return copy;
     });
