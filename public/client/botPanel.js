@@ -156,7 +156,7 @@ mainPage.id = "bot-panel-page-main";
 
 const customPage = document.createElement("div");
 customPage.id = "bot-panel-page-customise";
-customPage.style.cssText = "min-height:120px;padding:14px;";
+customPage.style.cssText = "min-height:120px;padding:8px;";
 customPage.hidden = true;
 
 // Move everything except the drag header into the Main page
@@ -261,22 +261,22 @@ const PRESETS = {
 const encodeBuild = values => STAT_KEYS.map(([k]) => Math.max(0, Math.min(9, Math.trunc(Number(values[k]) || 0)))).join(",");
 
 const statsBox = document.createElement("div");
-statsBox.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+statsBox.style.cssText = "display:flex;flex-direction:column;gap:4px;";
 const mkText = (text, size) => {
     const d = document.createElement("div");
     d.textContent = text;
-    d.style.cssText = `font-weight:700;font-size:${size}px;color:#f4f4f4;margin-top:6px;`;
+    d.style.cssText = `font-weight:700;font-size:${size - 3}px;color:#f4f4f4;margin-top:2px;`;
     return d;
 };
 const mkBtn = text => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = text;
-    b.style.cssText = "padding:10px;border:1px solid #414141;border-radius:6px;color:#f4f4f4;background:#191919;font-weight:700;font-size:12px;cursor:pointer;";
+    b.style.cssText = "padding:5px;border:1px solid #414141;border-radius:6px;color:#f4f4f4;background:#191919;font-weight:700;font-size:10px;cursor:pointer;";
     return b;
 };
 const statsMsg = document.createElement("div");
-statsMsg.style.cssText = "font-size:11px;color:#bbb;min-height:14px;";
+statsMsg.style.cssText = "font-size:10px;color:#bbb;min-height:0;";
 
 let chosenPreset = null;
 const choiceRow = document.createElement("div");
@@ -303,11 +303,11 @@ applyBtn.addEventListener("click", () => {
 });
 
 const customBox = document.createElement("div");
-customBox.style.cssText = "display:flex;flex-direction:column;gap:6px;";
+customBox.style.cssText = "display:flex;flex-direction:column;gap:4px;";
 const customInputs = {};
 STAT_KEYS.forEach(([key, label]) => {
     const row = document.createElement("label");
-    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#f4f4f4;";
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;color:#f4f4f4;";
     const span = document.createElement("span");
     span.textContent = label;
     const input = document.createElement("input");
@@ -315,7 +315,7 @@ STAT_KEYS.forEach(([key, label]) => {
     input.min = "0";
     input.max = "9";
     input.value = "0";
-    input.style.cssText = "width:32px;padding:2px;background:#111;color:#fff;border:1px solid #414141;border-radius:5px;font-size:13px;text-align:center;";
+    input.style.cssText = "width:32px;padding:2px;background:#111;color:#fff;border:1px solid #414141;border-radius:5px;font-size:11px;text-align:center;";
     customInputs[key] = input;
     row.append(span, input);
     customBox.appendChild(row);
