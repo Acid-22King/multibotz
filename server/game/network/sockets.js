@@ -314,6 +314,19 @@ class socketManager {
                 const ids = global.gameManager.gameHandler.getPanelTankList();
                 socket.talk("BP_PANEL_RESULT", "tanks", true, ids.map(id => `${id}:${Class[id].LABEL || id}`).join("|"));
             } break;
+            case "BP_PANEL_NAME": {
+                if (m.length !== 1 || typeof m[0] !== "string") {
+                    socket.talk("BP_PANEL_RESULT", "name", false, "Invalid bot name.");
+                    break;
+                }
+                if (!socket.status.verified) {
+                    socket.talk("BP_PANEL_RESULT", "name", false, "Connect to a game server before setting a name.");
+                    break;
+                }
+                const nameText = m[0].replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 25) || "botzer";
+                const count = global.gameManager.gameHandler.setPanelBotsName(socket, nameText);
+                socket.talk("BP_PANEL_RESULT", "name", true, `Bot name set to "${nameText}" for ${count} bot${count === 1 ? "" : "s"}.`);
+            } break;
             case "BP_PANEL_KILL": {
                 if (m.length !== 0) {
                     socket.talk("BP_PANEL_RESULT", "kill", false, "Invalid despawn request.");
