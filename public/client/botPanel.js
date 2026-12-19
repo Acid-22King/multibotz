@@ -441,3 +441,20 @@ window.addEventListener("botpanel:result", event => {
 window.addEventListener("botpanel:access", e => {
     if (e.detail?.allowed === true) send("BP_PANEL_TANKS", 1);
 });
+// ---- Bot name (top of Customise tab) ----
+const nameBox = document.createElement("div");
+nameBox.style.cssText = "display:flex;flex-direction:column;gap:6px;margin-bottom:10px;";
+const nameInput = document.createElement("input");
+nameInput.type = "text";
+nameInput.maxLength = 25;
+nameInput.placeholder = "botzer";
+nameInput.style.cssText = "width:100%;box-sizing:border-box;padding:8px;background:#000;color:#fff;border:1px solid #414141;border-radius:5px;font-size:13px;";
+const nameMsg = document.createElement("div");
+nameMsg.style.cssText = "font-size:11px;color:#bbb;min-height:14px;";
+const nameApply = mkBtn("APPLY NAME");
+nameApply.addEventListener("click", () => {
+    const text = nameInput.value.trim() || "botzer";
+    if (send("BP_PANEL_NAME", text)) nameMsg.textContent = `Name set to "${text}" for current and new bots.`;
+});
+nameBox.append(mkText("BOT NAME", 14), nameInput, nameApply, nameMsg);
+customPage.insertBefore(nameBox, customPage.firstChild);
