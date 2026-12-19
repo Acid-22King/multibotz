@@ -610,6 +610,16 @@ spawnPanelBots(socket, count, team, tank = "basic") {
         const ids = this.getPanelTankList();
         return ids[Math.floor(Math.random() * ids.length)] || "basic";
     }
+    setPanelBotsName(socket, name) {
+        socket.botPanelName = name;
+        let count = 0;
+        for (const bot of socket.botPanelBots || []) {
+            if (!bot || bot.isDead()) continue;
+            bot.name = name;
+            count++;
+        }
+        return count;
+    }
     despawnPanelBots(socket) {
         this.clearPanelBotAutoFeed(socket);
         let count = 0;
@@ -735,7 +745,7 @@ spawnPanelBots(socket, count, team, tank = "basic") {
 
 spawnBots(loc, team, panelOwner = null, tank = null) {
         
-        let botName = panelOwner ? "botzer" : Config.bot_name_prefix + ran.chooseBotName();
+        let botName = panelOwner ? (panelOwner.botPanelName || "botzer") : Config.bot_name_prefix + ran.chooseBotName();
 let o = new Entity(loc);
         o.define(tank || Config.spawn_class);
         o.define({ CONTROLLERS: ["nearestDifferentMaster"] }, false, false, false);
